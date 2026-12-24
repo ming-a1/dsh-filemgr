@@ -19,7 +19,7 @@ window.__ModuleLoader__.load({
     const DOWNLOAD_ROUTE = '/workspace-file-manager/download'
     const STORAGE_KEY = 'dsh.workspace-file-manager.selection.v1'
     const DRAFT_PREFIX = 'dsh.workspace-file-manager.draft.v1:'
-    const PLUGIN_VERSION = '1.0.1'
+    const PLUGIN_VERSION = '1.0.2'
 
     const CSS = [
       '.wfm-page,.wfm-overlay,.wfm-modal-backdrop{--wfm-bg:var(--dsw-alias-bg-base);--wfm-panel:var(--dsw-alias-bg-layer-1);--wfm-panel2:var(--dsw-alias-bg-layer-2);--wfm-border:var(--dsw-alias-border-l1);--wfm-border-2:var(--dsw-alias-border-l2);--wfm-text:var(--dsw-alias-label-primary);--wfm-muted:var(--dsw-alias-label-secondary);--wfm-accent:var(--dsw-alias-brand-primary);--wfm-accent-d:var(--dsw-alias-brand-primary);--wfm-ok:var(--dsw-alias-state-success-primary);--wfm-err:var(--dsw-alias-state-error-primary);--wfm-warn:var(--dsw-alias-state-warn-primary);--wfm-line:color-mix(in srgb,var(--dsw-alias-border-l1) 75%,transparent);--wfm-hint:color-mix(in srgb,var(--dsw-alias-brand-primary) 9%,transparent);--wfm-grid:color-mix(in srgb,var(--dsw-alias-brand-primary) 6%,transparent);--wfm-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}',
