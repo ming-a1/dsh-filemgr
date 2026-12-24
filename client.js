@@ -19,7 +19,7 @@ window.__ModuleLoader__.load({
     const DOWNLOAD_ROUTE = '/workspace-file-manager/download'
     const STORAGE_KEY = 'dsh.workspace-file-manager.selection.v1'
     const DRAFT_PREFIX = 'dsh.workspace-file-manager.draft.v1:'
-    const PLUGIN_VERSION = '1.0.6'
+    const PLUGIN_VERSION = '1.0.7'
 
     const CSS = [
       '.wfm-page,.wfm-overlay,.wfm-modal-backdrop{--wfm-bg:var(--dsw-alias-bg-base);--wfm-panel:var(--dsw-alias-bg-layer-1);--wfm-panel2:var(--dsw-alias-bg-layer-2);--wfm-border:var(--dsw-alias-border-l1);--wfm-border-2:var(--dsw-alias-border-l2);--wfm-text:var(--dsw-alias-label-primary);--wfm-muted:var(--dsw-alias-label-secondary);--wfm-accent:#2563eb;--wfm-accent-d:#1d4ed8;--wfm-ok:var(--dsw-alias-state-success-primary);--wfm-err:var(--dsw-alias-state-error-primary);--wfm-warn:var(--dsw-alias-state-warn-primary);--wfm-line:color-mix(in srgb,var(--dsw-alias-border-l1) 75%,transparent);--wfm-hint:color-mix(in srgb,var(--dsw-alias-brand-primary) 9%,transparent);--wfm-grid:color-mix(in srgb,var(--dsw-alias-brand-primary) 6%,transparent);--wfm-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}',
@@ -175,8 +175,10 @@ window.__ModuleLoader__.load({
       '.wfm-panel:focus{outline:none}',
       '.wfm-btn:focus-visible,.wfm-icon-btn:focus-visible,.wfm-brand:focus-visible,.wfm-toast-close:focus-visible,.wfm-pick-all-btn:focus-visible,.wfm-pick-row:focus-visible,.wfm-crumb:focus-visible,.wfm-row-main:focus-visible,.wfm-check:focus-visible,.wfm-dropdown-trigger:focus-visible,.wfm-dropdown-option:focus-visible{outline:2px solid var(--wfm-accent);outline-offset:2px}',
       '.wfm-editor:focus-within{border-color:var(--wfm-accent)}',
-      '@media (hover:none){.wfm-row-actions{opacity:.75}}',
-      '@media (max-width:820px){.wfm-main{flex-direction:column;gap:10px;overflow:auto}.wfm-browser{min-height:200px}.wfm-editor{min-height:220px}}',
+      '@media (hover:none){.wfm-row-actions{opacity:1;width:auto}.wfm-row-main{height:42px}.wfm-icon-btn{width:34px;height:34px}}',
+      '@media (max-width:820px){.wfm-overlay{padding:0;background:var(--wfm-bg)}.wfm-panel{width:100%;height:100%;height:100dvh;max-width:none;max-height:none;min-height:0;border:0;padding-top:env(safe-area-inset-top);padding-right:env(safe-area-inset-right);padding-bottom:env(safe-area-inset-bottom);padding-left:env(safe-area-inset-left)}.wfm-header{padding:10px 12px;gap:8px}.wfm-heading{flex:1 1 auto;gap:10px}.wfm-heading h1{font-size:16px;line-height:22px}.wfm-sub{display:none}.wfm-head-side{flex:1 1 100%;max-width:none;gap:6px;align-items:center}.wfm-picker{flex:1 1 auto}.wfm-dropdown{max-width:none}.wfm-root{max-width:100%}.wfm-close-btn{width:34px;height:34px}.wfm-main{flex-direction:column;gap:8px;padding:8px;overflow:hidden}.wfm-browser{flex:0 0 40%;min-height:0}.wfm-editor{flex:1 1 0;min-height:0}.wfm-toolbar{flex-wrap:wrap;padding:6px;gap:4px}.wfm-crumbs{min-height:30px}.wfm-crumb{max-width:140px;padding:4px 6px}.wfm-toolbar-actions{margin-left:auto}.wfm-editor-head{flex-wrap:wrap;min-height:0;padding:6px 8px;gap:4px 6px}.wfm-editor-head .wfm-editor-meta:not(.wfm-editor-dirty){display:none}.wfm-editor-path{flex:1 1 120px;font-size:11px}.wfm-btn{height:30px;padding:0 8px}.wfm-code-hl,.wfm-code-input{padding:10px 12px;font-size:16px;line-height:1.5}.wfm-toasts{top:8px;max-width:calc(100% - 20px)}.wfm-dropdown-menu{max-height:50dvh}.wfm-modal-backdrop{padding:12px}.wfm-modal{width:100%;max-height:calc(100dvh - 24px);padding:16px}.wfm-input{font-size:16px}.wfm-modal-actions .wfm-btn{height:40px}.wfm-pick-list{max-height:180px}.wfm-pick-row{min-height:38px}.wfm-check{padding:8px 10px}}',
+      '@media (max-width:520px){.wfm-header{padding:8px 10px;gap:6px}.wfm-heading{gap:8px}.wfm-root{display:none}.wfm-main{padding:6px;gap:6px}.wfm-browser{flex-basis:38%}.wfm-toolbar-actions{gap:2px}.wfm-crumb{max-width:100px}.wfm-editor-path{flex-basis:90px}.wfm-row-actions .wfm-icon-btn{width:32px;height:32px}.wfm-row-main{height:40px;padding:0 8px;gap:8px}.wfm-row-icon{width:24px;height:24px}.wfm-row-name{font-size:12.5px}.wfm-row-actions{width:auto}.wfm-toasts{top:6px}}',
+      '@media (max-height:480px) and (max-width:820px){.wfm-heading{display:none}.wfm-header{padding:6px 8px}.wfm-head-side{flex:1 1 100%}.wfm-main{padding:6px;gap:6px}.wfm-browser{flex-basis:34%}}',
     ].join('\n')
 
     const ZH = {
