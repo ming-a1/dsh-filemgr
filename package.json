@@ -1,6 +1,6 @@
 {
   "name": "dsh-filemgr",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "publishConfig": {
     "access": "public"
   },
@@ -51,8 +51,5 @@
         "@deepseek-ai/dsh-client-ui-workspace"
       ]
     }
-  },
-  "engines": {
-    "dsh": "^0.3.0-rc.1"
   }
 }
