@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Workspace file manager",
+    "description": "Adds a “File manager” entry to the sidebar panel list that opens a floating panel over the current page: it resolves the selected workspace folder on every request, then lists folders, reads and edits text files, downloads any file, creates files and folders, renames entries, and deletes files or folders. ZIP, TAR, and TAR.GZ archives can be listed, extracted beside the archive, and created from any file or folder. Changes are written on the Host filesystem under the active workspace. Unsaved edits ask before they are discarded and are kept as a browser-session draft. Files larger than 2 MiB cannot be edited here, symlinks are not renamed or deleted, creating or deleting folders and extracting archives requires a host-backed filesystem, and archives are limited to 128 MiB input and 512 MiB extracted."
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "name": "@lls-a1/dsh-workspace-file-manager",
+  "version": "1.0.1",
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "description": "Workspace file manager page: resolves workspace paths dynamically and manages files inside them.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ming-a1/dsh-workspace-file-manager.git"
+  },
+  "homepage": "https://github.com/ming-a1/dsh-workspace-file-manager#readme",
+  "bugs": {
+    "url": "https://github.com/ming-a1/dsh-workspace-file-manager/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "plugin",
+    "bundle",
+    "workspace",
+    "file-manager",
+    "editor",
+    "archive"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "archive.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-workspace"
+      ]
+    }
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.2"
+  }
+}
