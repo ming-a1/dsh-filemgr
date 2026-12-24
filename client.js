@@ -7,7 +7,7 @@
  * folders, edits text files, creates files/folders, renames, and deletes entries.
  */
 window.__ModuleLoader__.load({
-  id: '@lls-a1/dsh-workspace-file-manager',
+  id: 'dsh-workspace-file-manager-plugin',
   factory(require) {
     const React = require('react')
     const h = React.createElement
