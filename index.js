@@ -1,5 +1,5 @@
 /**
- * Host half of the workspace file manager bundle.
+ * Host half of the dsh-filemgr bundle.
  *
  * One implementation backs both callers:
  * - the authenticated Web route `POST /workspace-file-manager/api` used by the page;

@@ -1,5 +1,5 @@
 /**
- * Pure-Node archive helpers for the workspace file manager.
+ * Pure-Node archive helpers for dsh-filemgr.
  *
  * Supports reading, creating, and extracting ZIP and TAR / TAR.GZ archives.
  * Every failure is an Error with a stable `code` starting with `archive-`.

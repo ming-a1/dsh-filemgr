@@ -1,11 +1,11 @@
 {
   "name": "dsh-filemgr",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "publishConfig": {
     "access": "public"
   },
   "type": "module",
-  "description": "Workspace file manager page: resolves workspace paths dynamically and manages files inside them.",
+  "description": "Floating DSH file manager for workspaces: file editing, archives, and an agent tool.",
   "license": "MIT",
   "repository": {
     "type": "git",
