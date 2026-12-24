@@ -1,6 +1,6 @@
 {
   "name": "dsh-filemgr",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "publishConfig": {
     "access": "public"
   },
@@ -53,6 +53,6 @@
     }
   },
   "engines": {
-    "dsh": "^0.3.0-rc.2"
+    "dsh": "^0.3.0-rc.1"
   }
 }
