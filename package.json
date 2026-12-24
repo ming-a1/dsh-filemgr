@@ -1,5 +1,5 @@
 {
-  "name": "dsh-workspace-file-manager-plugin",
+  "name": "dsh-filemgr",
   "version": "1.0.1",
   "publishConfig": {
     "access": "public"
