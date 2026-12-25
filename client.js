@@ -19,7 +19,7 @@ window.__ModuleLoader__.load({
     const DOWNLOAD_ROUTE = '/workspace-file-manager/download'
     const STORAGE_KEY = 'dsh.workspace-file-manager.selection.v1'
     const DRAFT_PREFIX = 'dsh.workspace-file-manager.draft.v1:'
-    const PLUGIN_VERSION = '1.0.7'
+    const PLUGIN_VERSION = '1.0.8'
 
     const CSS = [
       '.wfm-page,.wfm-overlay,.wfm-modal-backdrop{--wfm-bg:var(--dsw-alias-bg-base);--wfm-panel:var(--dsw-alias-bg-layer-1);--wfm-panel2:var(--dsw-alias-bg-layer-2);--wfm-border:var(--dsw-alias-border-l1);--wfm-border-2:var(--dsw-alias-border-l2);--wfm-text:var(--dsw-alias-label-primary);--wfm-muted:var(--dsw-alias-label-secondary);--wfm-accent:#2563eb;--wfm-accent-d:#1d4ed8;--wfm-ok:var(--dsw-alias-state-success-primary);--wfm-err:var(--dsw-alias-state-error-primary);--wfm-warn:var(--dsw-alias-state-warn-primary);--wfm-line:color-mix(in srgb,var(--dsw-alias-border-l1) 75%,transparent);--wfm-hint:color-mix(in srgb,var(--dsw-alias-brand-primary) 9%,transparent);--wfm-grid:color-mix(in srgb,var(--dsw-alias-brand-primary) 6%,transparent);--wfm-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}',
@@ -185,7 +185,7 @@ window.__ModuleLoader__.load({
       panel: '文件管理器',
       title: '文件管理器',
       about: '关于',
-      aboutName: 'dsh-filemgr',
+      aboutName: 'dsh-filemgr · DSH 文件管理器',
       aboutVersion: '版本 {version}',
       aboutDescription: '在 DSH 侧栏打开浮动文件管理器，浏览、编辑和管理当前工作区文件。',
       subtitle: '浏览、编辑和管理当前工作区文件。',
@@ -299,7 +299,7 @@ window.__ModuleLoader__.load({
       panel: 'File manager',
       title: 'File manager',
       about: 'About',
-      aboutName: 'dsh-filemgr',
+      aboutName: 'dsh-filemgr · DSH file manager',
       aboutVersion: 'Version {version}',
       aboutDescription: 'Opens a floating file manager from the DSH sidebar to browse, edit, and manage workspace files.',
       subtitle: 'Browse, edit, and manage files in the selected workspace.',
