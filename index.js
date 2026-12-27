@@ -183,7 +183,7 @@ async function handleDownload(ctx, req, res) {
     const imageType = inline ? imageContentType(rel) : null
     res.writeHead(200, {
       'content-type': imageType ?? 'application/octet-stream',
-      'content-disposition': `${imageType ? 'inline' : 'attachment'}; filename="${ascii}"; filename*=UTF-8''${encoded}`,
+      ...(imageType ? {} : { 'content-disposition': `attachment; filename="${ascii}"; filename*=UTF-8''${encoded}` }),
       'cache-control': 'no-store',
       'x-content-type-options': 'nosniff',
       ...(typeof stat.size === 'number' ? { 'content-length': String(stat.size) } : {}),

@@ -19,7 +19,7 @@ window.__ModuleLoader__.load({
     const DOWNLOAD_ROUTE = '/workspace-file-manager/download'
     const STORAGE_KEY = 'dsh.workspace-file-manager.selection.v1'
     const DRAFT_PREFIX = 'dsh.workspace-file-manager.draft.v1:'
-    const PLUGIN_VERSION = '1.0.9'
+    const PLUGIN_VERSION = '1.0.10'
 
     const CSS = [
       '.wfm-page,.wfm-overlay,.wfm-modal-backdrop{--wfm-bg:var(--dsw-alias-bg-base);--wfm-panel:var(--dsw-alias-bg-layer-1);--wfm-panel2:var(--dsw-alias-bg-layer-2);--wfm-border:var(--dsw-alias-border-l1);--wfm-border-2:var(--dsw-alias-border-l2);--wfm-text:var(--dsw-alias-label-primary);--wfm-muted:var(--dsw-alias-label-secondary);--wfm-accent:#2563eb;--wfm-accent-d:#1d4ed8;--wfm-ok:var(--dsw-alias-state-success-primary);--wfm-err:var(--dsw-alias-state-error-primary);--wfm-warn:var(--dsw-alias-state-warn-primary);--wfm-line:color-mix(in srgb,var(--dsw-alias-border-l1) 75%,transparent);--wfm-hint:color-mix(in srgb,var(--dsw-alias-brand-primary) 9%,transparent);--wfm-grid:color-mix(in srgb,var(--dsw-alias-brand-primary) 6%,transparent);--wfm-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}',
@@ -212,6 +212,7 @@ window.__ModuleLoader__.load({
       download: '下载',
       downloaded: '已开始下载',
       downloadHint: '下载磁盘上的当前文件',
+      dshPreview: 'DSH 预览',
       archive: '压缩包',
       extract: '解压',
       extracting: '解压中…',
@@ -327,6 +328,7 @@ window.__ModuleLoader__.load({
       download: 'Download',
       downloaded: 'Download started',
       downloadHint: 'Download the current file from disk',
+      dshPreview: 'Preview in DSH',
       archive: 'Archive',
       extract: 'Extract',
       extracting: 'Extracting…',
@@ -1383,8 +1385,9 @@ window.__ModuleLoader__.load({
     }
 
     function WorkspaceFileManagerPage(props) {
-      const { call, t, useWorkspaces, onClose } = props
+      const { call, t, useWorkspaces, useSessions, onClose } = props
       const workspaceState = useWorkspaces((state) => state)
+      const sessionsState = typeof useSessions === 'function' ? useSessions((state) => state) : null
       const Portal = typeof props.useDocumentPortal === 'function' ? props.useDocumentPortal() : null
 
       const workspaces = workspaceState && Array.isArray(workspaceState.items) ? workspaceState.items : []
@@ -1400,6 +1403,7 @@ window.__ModuleLoader__.load({
             workspaceId: workspace.workspaceId,
             label: baseName(path) || workspace.title || workspace.workspaceId,
             path,
+            sessionIds: Array.isArray(workspace.sessionIds) ? workspace.sessionIds : [],
           })
         }
         return list
@@ -1407,6 +1411,16 @@ window.__ModuleLoader__.load({
 
       const optionsSignature = options.map((option) => option.key + '|' + option.path).join('\n')
       const [selectedKey, setSelectedKey] = useState(initialKey)
+      const currentSessionId = useMemo(() => {
+        if (!sessionsState || !sessionsState.byId) return ''
+        const entry = Object.values(sessionsState.byId).find((session) => {
+          return session && session.retainedBy && (session.retainedBy.mainView ?? 0) > 0
+        })
+        return entry && typeof entry.id === 'string' ? entry.id : ''
+      }, [sessionsState])
+      const selectedOption = options.find((option) => option.key === selectedKey) || null
+      const selectedSessionId = selectedOption && currentSessionId
+        && selectedOption.sessionIds.includes(currentSessionId) ? currentSessionId : ''
 
       const [root, setRoot] = useState('')
       const [dir, setDir] = useState('')
@@ -2027,7 +2041,6 @@ window.__ModuleLoader__.load({
         }
       }
 
-      const selectedOption = options.find((option) => option.key === selectedKey) || null
       const dirParts = dir === '' ? [] : dir.split('/')
       const crumbs = [
         h('button', {
@@ -2279,6 +2292,16 @@ window.__ModuleLoader__.load({
           title: t('downloadHint'),
           onClick: () => { void downloadFile(activeFile.path) },
         }, h(GlyphDownload, { size: 14 }), t('download')) : null,
+        activeFile && activeFile.image && selectedSessionId && typeof props.openNativePreview === 'function'
+          ? h('button', {
+            type: 'button',
+            className: 'wfm-btn',
+            onClick: () => {
+              if (props.openNativePreview(selectedSessionId, activeFile.path) && typeof onClose === 'function') {
+                onClose()
+              }
+            },
+          }, t('dshPreview')) : null,
         activeFile && !activeFile.image ? h('button', {
           type: 'button',
           className: 'wfm-btn wfm-btn-primary',
@@ -2660,6 +2683,22 @@ window.__ModuleLoader__.load({
 
       const managerStore = createManagerStore()
       const openManager = () => managerStore.set(true)
+      let sidebarRight
+      ctx.inject(['sidebarRight'], (scope) => {
+        sidebarRight = scope.sidebarRight
+        scope.effect(() => () => { sidebarRight = undefined }, 'dsh-filemgr: sidebar preview')
+      })
+      const openNativePreview = (sessionId, rel) => {
+        if (!sidebarRight || typeof sidebarRight.openResource !== 'function') return false
+        const address = 'dsh-resource://file/session/' + encodeURIComponent(sessionId)
+          + '/' + rel.split('/').map(encodeURIComponent).join('/')
+        try {
+          sidebarRight.openResource(address)
+          return true
+        } catch {
+          return false
+        }
+      }
 
       const layout = ctx.layout
       let previousPanelId = null
@@ -2714,7 +2753,7 @@ window.__ModuleLoader__.load({
         id: 'workspace-file-manager.overlay',
         order: 60,
         locale: NS,
-        inject: () => ({ store: managerStore, call }),
+        inject: () => ({ store: managerStore, call, openNativePreview }),
       }, FileManagerOverlay))
     }
 
