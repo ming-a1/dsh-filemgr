@@ -41,6 +41,25 @@ const IS_WINDOWS = process.platform === 'win32'
 let archiveJobs = 0
 const archiveWaiters = []
 
+const IMAGE_CONTENT_TYPES = {
+  png: 'image/png',
+  jpg: 'image/jpeg',
+  jpeg: 'image/jpeg',
+  jfif: 'image/jpeg',
+  gif: 'image/gif',
+  webp: 'image/webp',
+  bmp: 'image/bmp',
+  avif: 'image/avif',
+  ico: 'image/x-icon',
+}
+
+function imageContentType(filename) {
+  const lower = filename.toLowerCase()
+  const dot = lower.lastIndexOf('.')
+  if (dot === -1) return null
+  return IMAGE_CONTENT_TYPES[lower.slice(dot + 1)] || null
+}
+
 function throwIfAborted(signal) {
   if (signal && signal.aborted) {
     throw signal.reason instanceof Error ? signal.reason : new Error('The operation was aborted.')
@@ -160,10 +179,13 @@ async function handleDownload(ctx, req, res) {
     const encoded = encodeURIComponent(filename).replace(/['()]/g, (character) => {
       return '%' + character.charCodeAt(0).toString(16).toUpperCase()
     })
+    const inline = url.searchParams.get('inline') === '1'
+    const imageType = inline ? imageContentType(rel) : null
     res.writeHead(200, {
-      'content-type': 'application/octet-stream',
-      'content-disposition': `attachment; filename="${ascii}"; filename*=UTF-8''${encoded}`,
+      'content-type': imageType ?? 'application/octet-stream',
+      'content-disposition': `${imageType ? 'inline' : 'attachment'}; filename="${ascii}"; filename*=UTF-8''${encoded}`,
       'cache-control': 'no-store',
+      'x-content-type-options': 'nosniff',
       ...(typeof stat.size === 'number' ? { 'content-length': String(stat.size) } : {}),
     })
     started = true
@@ -379,6 +401,7 @@ async function runOperation(ctx, input, options = {}) {
   switch (action) {
     case 'workspace': return { root: info.root, source: info.source }
     case 'list': return listDirectory(ctx, info, input)
+    case 'stat': return statFile(ctx, info, input)
     case 'read': return readFile(ctx, info, input)
     case 'create': return createFile(ctx, info, input)
     case 'write': return writeFile(ctx, info, input)
@@ -546,6 +569,20 @@ async function readFile(ctx, info, input) {
     throw fail(415, 'not-text', `"${rel}" is not a UTF-8 text file.`)
   }
   return { root: info.root, path: rel, content, size: bytes.length, version: stat.version }
+}
+
+async function statFile(ctx, info, input) {
+  const rel = normalizeRel(input.path, false)
+  const { target } = await resolveInside(ctx, info.root, rel, info.signal)
+  const stat = await ctx.fs.stat(target, info.signal)
+  if (!stat) throw fail(404, 'not-found', `File not found: ${rel}`)
+  if (stat.type !== 'file') throw fail(400, 'not-a-file', `Not a file: ${rel}`)
+  return {
+    root: info.root,
+    path: rel,
+    size: typeof stat.size === 'number' ? stat.size : undefined,
+    version: stat.version,
+  }
 }
 
 /** Create a new text file; an existing path is never overwritten. */

@@ -19,7 +19,7 @@ window.__ModuleLoader__.load({
     const DOWNLOAD_ROUTE = '/workspace-file-manager/download'
     const STORAGE_KEY = 'dsh.workspace-file-manager.selection.v1'
     const DRAFT_PREFIX = 'dsh.workspace-file-manager.draft.v1:'
-    const PLUGIN_VERSION = '1.0.8'
+    const PLUGIN_VERSION = '1.0.9'
 
     const CSS = [
       '.wfm-page,.wfm-overlay,.wfm-modal-backdrop{--wfm-bg:var(--dsw-alias-bg-base);--wfm-panel:var(--dsw-alias-bg-layer-1);--wfm-panel2:var(--dsw-alias-bg-layer-2);--wfm-border:var(--dsw-alias-border-l1);--wfm-border-2:var(--dsw-alias-border-l2);--wfm-text:var(--dsw-alias-label-primary);--wfm-muted:var(--dsw-alias-label-secondary);--wfm-accent:#2563eb;--wfm-accent-d:#1d4ed8;--wfm-ok:var(--dsw-alias-state-success-primary);--wfm-err:var(--dsw-alias-state-error-primary);--wfm-warn:var(--dsw-alias-state-warn-primary);--wfm-line:color-mix(in srgb,var(--dsw-alias-border-l1) 75%,transparent);--wfm-hint:color-mix(in srgb,var(--dsw-alias-brand-primary) 9%,transparent);--wfm-grid:color-mix(in srgb,var(--dsw-alias-brand-primary) 6%,transparent);--wfm-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}',
@@ -89,6 +89,8 @@ window.__ModuleLoader__.load({
       '.wfm-archive-meta{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;border-bottom:1px solid var(--wfm-border);border-radius:0;background:var(--wfm-panel2);color:var(--wfm-muted);font-family:var(--wfm-mono);font-size:11px}',
       '.wfm-archive-meta span{padding:2px 9px;border:1px solid var(--wfm-border);border-radius:0;background:var(--wfm-panel)}',
       '.wfm-archive-list{flex:1;min-height:0;overflow:auto;padding:0;scrollbar-width:thin;scrollbar-color:var(--wfm-border-2) transparent}',
+      '.wfm-image{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:12px;overflow:auto;background:var(--wfm-panel)}',
+      '.wfm-image img{max-width:100%;max-height:100%;object-fit:contain;display:block;image-orientation:from-image}',
       '.wfm-archive-row{display:flex;align-items:center;gap:8px;min-height:34px;padding:0 12px;border-bottom:1px solid var(--wfm-line);border-radius:0}',
       '.wfm-archive-row:hover{background:var(--wfm-hint)}',
       '.wfm-archive-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--wfm-mono);font-size:12px}',
@@ -291,6 +293,7 @@ window.__ModuleLoader__.load({
       errArchiveUnsafePath: '压缩包中包含不安全的路径，已拒绝解压。',
       errArchiveUnsupportedEntry: '压缩包中包含不支持的特殊条目。',
       errStale: '文件已在磁盘上发生变化，请重新打开后再保存。',
+      errImage: '无法预览这张图片。',
       errSelectItems: '请至少选择一个文件或文件夹。',
       errUnknown: '操作失败：{message}',
     }
@@ -405,6 +408,7 @@ window.__ModuleLoader__.load({
       errArchiveUnsafePath: 'The archive contains an unsafe path; extraction was refused.',
       errArchiveUnsupportedEntry: 'The archive contains an unsupported special entry.',
       errStale: 'The file changed on disk. Reopen it before saving.',
+      errImage: 'This image could not be previewed.',
       errSelectItems: 'Select at least one file or folder.',
       errUnknown: 'Operation failed: {message}',
     }
@@ -437,6 +441,15 @@ window.__ModuleLoader__.load({
       const lower = name.toLowerCase()
       return lower.endsWith('.zip') || lower.endsWith('.tar')
         || lower.endsWith('.tar.gz') || lower.endsWith('.tgz')
+    }
+
+    function isImageName(name) {
+      if (typeof name !== 'string') return false
+      const lower = name.toLowerCase()
+      const dot = lower.lastIndexOf('.')
+      if (dot === -1) return false
+      return ['png', 'jpg', 'jpeg', 'jfif', 'gif', 'webp', 'bmp', 'avif', 'ico']
+        .includes(lower.slice(dot + 1))
     }
 
     function stripArchiveExtension(name) {
@@ -700,6 +713,8 @@ window.__ModuleLoader__.load({
           return t('errAlreadyExists')
         case 'FS_STALE_VERSION':
           return t('errStale')
+        case 'image-load-failed':
+          return t('errImage')
         case 'directory-not-empty':
           return t('errDirectoryNotEmpty')
         case 'not-found':
@@ -1432,7 +1447,7 @@ window.__ModuleLoader__.load({
       dirRef.current = dir
       loadedDirRef.current = loadedDir
 
-      const dirty = activeFile !== null && !activeFile.archive && editorText !== activeFile.content
+      const dirty = activeFile !== null && !activeFile.archive && !activeFile.image && editorText !== activeFile.content
 
       const cancelDraftTimer = () => {
         if (draftTimerRef.current !== null) {
@@ -1497,7 +1512,7 @@ window.__ModuleLoader__.load({
       }, [])
 
       useEffect(() => {
-        draftRef.current = activeFile && !activeFile.archive
+        draftRef.current = activeFile && !activeFile.archive && !activeFile.image
           ? {
             key: draftKey(selectedKey, root, activeFile.path),
             dirty: editorText !== activeFile.content,
@@ -1507,7 +1522,7 @@ window.__ModuleLoader__.load({
       }, [selectedKey, root, activeFile, editorText])
 
       useEffect(() => {
-        if (!activeFile || activeFile.archive) return undefined
+        if (!activeFile || activeFile.archive || activeFile.image) return undefined
         const key = draftKey(selectedKey, root, activeFile.path)
         if (editorText === activeFile.content) {
           clearDraft(key)
@@ -1549,6 +1564,14 @@ window.__ModuleLoader__.load({
       }, [optionsSignature, selectedKey])
 
       const currentSignal = () => (abortRef.current ? abortRef.current.signal : undefined)
+
+      const fileDownloadHref = (rel, inline) => {
+        if (!refPayload || !refPayload.workspaceId) return ''
+        return DOWNLOAD_ROUTE
+          + '?workspaceId=' + encodeURIComponent(refPayload.workspaceId)
+          + '&path=' + encodeURIComponent(rel)
+          + (inline ? '&inline=1' : '')
+      }
 
       const loadDir = useCallback(async (targetDir) => {
         if (!refPayload) return
@@ -1620,11 +1643,12 @@ window.__ModuleLoader__.load({
         const epoch = selectionEpoch.current
         const seq = ++fileSeq.current
         const archive = isArchiveName(rel)
+        const image = !archive && isImageName(rel)
         setFileLoading(true)
         setFileError(null)
         try {
           const result = await call(
-            { action: archive ? 'archive-list' : 'read', ...refPayload, path: rel },
+            { action: archive ? 'archive-list' : image ? 'stat' : 'read', ...refPayload, path: rel },
             currentSignal(),
           )
           if (epoch !== selectionEpoch.current || seq !== fileSeq.current) return
@@ -1638,6 +1662,17 @@ window.__ModuleLoader__.load({
               format: typeof result.format === 'string' ? result.format : '',
               entries: Array.isArray(result.entries) ? result.entries : [],
               totalSize: typeof result.totalSize === 'number' ? result.totalSize : 0,
+            })
+            setEditorText('')
+            return
+          }
+          if (image) {
+            setActiveFile({
+              path,
+              image: true,
+              content: '',
+              size: typeof result.size === 'number' ? result.size : undefined,
+              version: typeof result.version === 'string' ? result.version : undefined,
             })
             setEditorText('')
             return
@@ -1668,7 +1703,7 @@ window.__ModuleLoader__.load({
       }, [call, refPayload])
 
       const saveFile = async () => {
-        if (!activeFile || activeFile.archive || !refPayload || saving) return false
+        if (!activeFile || activeFile.archive || activeFile.image || !refPayload || saving) return false
         const content = editorText
         if (content === activeFile.content) return true
         const epoch = selectionEpoch.current
@@ -1725,42 +1760,16 @@ window.__ModuleLoader__.load({
         setDownloading(rel)
         setError(null)
         try {
-          const query = '?workspaceId=' + encodeURIComponent(refPayload.workspaceId)
-            + '&path=' + encodeURIComponent(rel)
-          const response = await fetch(DOWNLOAD_ROUTE + query, {
-            credentials: 'same-origin',
-            signal: currentSignal(),
-          })
-          if (!response.ok) {
-            let body = null
-            try {
-              body = await response.json()
-            } catch {
-              body = null
-            }
-            const code = body && body.error && typeof body.error.code === 'string'
-              ? body.error.code
-              : 'request-failed'
-            const message = body && body.error && typeof body.error.message === 'string'
-              ? body.error.message
-              : tRef.current('requestFailed', { status: response.status })
-            const failure = new Error(message)
-            failure.code = code
-            failure.status = response.status
-            throw failure
-          }
-          const blob = await response.blob()
+          await call({ action: 'stat', ...refPayload, path: rel }, currentSignal())
           if (epoch !== selectionEpoch.current) return
           const filename = baseNameRel(rel) || 'download'
-          const objectUrl = URL.createObjectURL(blob)
           const anchor = document.createElement('a')
-          anchor.href = objectUrl
+          anchor.href = fileDownloadHref(rel, false)
           anchor.download = filename
           anchor.style.display = 'none'
           document.body.appendChild(anchor)
           anchor.click()
           anchor.remove()
-          window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000)
           setNotice(tRef.current('downloaded'))
         } catch (err) {
           if (epoch !== selectionEpoch.current || isAbortError(err)) return
@@ -2121,7 +2130,7 @@ window.__ModuleLoader__.load({
 
       const shownPath = activeFile ? activeFile.path : fileError ? fileError.path : ''
       const highlighted = useMemo(
-        () => highlightCode(editorText, activeFile && !activeFile.archive ? activeFile.path : ''),
+        () => highlightCode(editorText, activeFile && !activeFile.archive && !activeFile.image ? activeFile.path : ''),
         [editorText, activeFile],
       )
       let editorBody
@@ -2184,6 +2193,23 @@ window.__ModuleLoader__.load({
                   : null,
               )
             })),
+        )
+      } else if (activeFile.image) {
+        const href = fileDownloadHref(activeFile.path, true)
+        editorBody = h('div', { className: 'wfm-image' },
+          href
+            ? h('img', {
+              key: activeFile.path,
+              src: href,
+              alt: baseNameRel(activeFile.path),
+              decoding: 'async',
+              draggable: false,
+              onError: () => setError({ code: 'image-load-failed', message: '' }),
+            })
+            : h('div', { className: 'wfm-empty' },
+              h('span', { className: 'wfm-empty-icon' }, h(GlyphFile, { size: 26 })),
+              h('span', null, t('errImage')),
+            ),
         )
       } else {
         editorBody = h('div', { className: 'wfm-code' },
@@ -2253,7 +2279,7 @@ window.__ModuleLoader__.load({
           title: t('downloadHint'),
           onClick: () => { void downloadFile(activeFile.path) },
         }, h(GlyphDownload, { size: 14 }), t('download')) : null,
-        activeFile ? h('button', {
+        activeFile && !activeFile.image ? h('button', {
           type: 'button',
           className: 'wfm-btn wfm-btn-primary',
           disabled: !dirty || saving,

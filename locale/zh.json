@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "DSH 文件管理器",
-    "description": "在侧栏打开浮动文件管理器，浏览、编辑、下载和管理工作区文件，支持 ZIP/TAR 压缩包与 Agent 工具。"
+    "description": "在侧栏打开浮动文件管理器，浏览、编辑、预览图片、下载和管理工作区文件，支持 ZIP/TAR 压缩包与 Agent 工具。"
   }
 }

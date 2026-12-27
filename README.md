@@ -4,7 +4,7 @@ DSH 文件管理器：在侧栏打开浮动面板，浏览、编辑和管理当�
 
 ## 功能
 
-- 浏览、新建、重命名、删除、下载文件和文件夹。
+- 浏览、预览图片、新建、重命名、删除、下载文件和文件夹。
 - 文本编辑：语法高亮、保存版本校验、未保存确认、会话草稿。
 - 压缩包：列出/解压 ZIP、TAR、TAR.GZ；勾选文件或文件夹创建 ZIP。
 - Agent 工具 `workspace_file_manager`。
@@ -23,6 +23,6 @@ DSH 文件管理器：在侧栏打开浮动面板，浏览、编辑和管理当�
 
 ## English
 
-DSH file manager: a floating panel to browse, edit, download, and manage workspace files. Supports file and folder operations, a text editor, ZIP/TAR archives, and the `workspace_file_manager` agent tool.
+DSH file manager: a floating panel to browse, edit, preview images, download, and manage workspace files. Supports file and folder operations, a text editor, ZIP/TAR archives, and the `workspace_file_manager` agent tool.
 
 Limits: 2 MiB text editing; 128 MiB archive input, 512 MiB extracted, 20,000 entries, 256 MiB created; writes and extraction require a host filesystem; encrypted ZIP entries and symlink rename/delete are unsupported; workspace-level writes use the deployment default sandbox mode.

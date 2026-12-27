@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "DSH file manager",
-    "description": "Opens a floating DSH file manager from the sidebar: browse, edit, download, and manage workspace files, with ZIP/TAR archives and an agent tool."
+    "description": "Opens a floating DSH file manager from the sidebar: browse, edit, preview images, download, and manage workspace files, with ZIP/TAR archives and an agent tool."
   }
 }
