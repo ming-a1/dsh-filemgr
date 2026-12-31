@@ -19,7 +19,7 @@ window.__ModuleLoader__.load({
     const DOWNLOAD_ROUTE = '/workspace-file-manager/download'
     const STORAGE_KEY = 'dsh.workspace-file-manager.selection.v1'
     const DRAFT_PREFIX = 'dsh.workspace-file-manager.draft.v1:'
-    const PLUGIN_VERSION = '1.0.10'
+    const PLUGIN_VERSION = '1.0.11'
 
     const CSS = [
       '.wfm-page,.wfm-overlay,.wfm-modal-backdrop{--wfm-bg:var(--dsw-alias-bg-base);--wfm-panel:var(--dsw-alias-bg-layer-1);--wfm-panel2:var(--dsw-alias-bg-layer-2);--wfm-border:var(--dsw-alias-border-l1);--wfm-border-2:var(--dsw-alias-border-l2);--wfm-text:var(--dsw-alias-label-primary);--wfm-muted:var(--dsw-alias-label-secondary);--wfm-accent:#2563eb;--wfm-accent-d:#1d4ed8;--wfm-ok:var(--dsw-alias-state-success-primary);--wfm-err:var(--dsw-alias-state-error-primary);--wfm-warn:var(--dsw-alias-state-warn-primary);--wfm-line:color-mix(in srgb,var(--dsw-alias-border-l1) 75%,transparent);--wfm-hint:color-mix(in srgb,var(--dsw-alias-brand-primary) 9%,transparent);--wfm-grid:color-mix(in srgb,var(--dsw-alias-brand-primary) 6%,transparent);--wfm-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}',
@@ -179,6 +179,7 @@ window.__ModuleLoader__.load({
       '.wfm-editor:focus-within{border-color:var(--wfm-accent)}',
       '@media (hover:none){.wfm-row-actions{opacity:1;width:auto}.wfm-row-main{height:42px}.wfm-icon-btn{width:34px;height:34px}}',
       '@media (max-width:820px){.wfm-overlay{padding:0;background:var(--wfm-bg)}.wfm-panel{width:100%;height:100%;height:100dvh;max-width:none;max-height:none;min-height:0;border:0;padding-top:env(safe-area-inset-top);padding-right:env(safe-area-inset-right);padding-bottom:env(safe-area-inset-bottom);padding-left:env(safe-area-inset-left)}.wfm-header{padding:10px 12px;gap:8px}.wfm-heading{flex:1 1 auto;gap:10px}.wfm-heading h1{font-size:16px;line-height:22px}.wfm-sub{display:none}.wfm-head-side{flex:1 1 100%;max-width:none;gap:6px;align-items:center}.wfm-picker{flex:1 1 auto}.wfm-dropdown{max-width:none}.wfm-root{max-width:100%}.wfm-close-btn{width:34px;height:34px}.wfm-main{flex-direction:column;gap:8px;padding:8px;overflow:hidden}.wfm-browser{flex:0 0 40%;min-height:0}.wfm-editor{flex:1 1 0;min-height:0}.wfm-toolbar{flex-wrap:wrap;padding:6px;gap:4px}.wfm-crumbs{min-height:30px}.wfm-crumb{max-width:140px;padding:4px 6px}.wfm-toolbar-actions{margin-left:auto}.wfm-editor-head{flex-wrap:wrap;min-height:0;padding:6px 8px;gap:4px 6px}.wfm-editor-head .wfm-editor-meta:not(.wfm-editor-dirty){display:none}.wfm-editor-path{flex:1 1 120px;font-size:11px}.wfm-btn{height:30px;padding:0 8px}.wfm-code-hl,.wfm-code-input{padding:10px 12px;font-size:16px;line-height:1.5}.wfm-toasts{top:8px;max-width:calc(100% - 20px)}.wfm-dropdown-menu{max-height:50dvh}.wfm-modal-backdrop{padding:12px}.wfm-modal{width:100%;max-height:calc(100dvh - 24px);padding:16px}.wfm-input{font-size:16px}.wfm-modal-actions .wfm-btn{height:40px}.wfm-pick-list{max-height:180px}.wfm-pick-row{min-height:38px}.wfm-check{padding:8px 10px}}',
+      '@media (max-width:820px){.wfm-main-collapsed .wfm-browser{flex:1 1 auto}.wfm-preview-collapsed{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:6px 8px;box-sizing:border-box;border:1px solid var(--wfm-border-2);background:var(--wfm-panel)}.wfm-preview-collapsed-label{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--wfm-muted);font-size:12px}}',
       '@media (max-width:520px){.wfm-header{padding:8px 10px;gap:6px}.wfm-heading{gap:8px}.wfm-root{display:none}.wfm-main{padding:6px;gap:6px}.wfm-browser{flex-basis:38%}.wfm-toolbar-actions{gap:2px}.wfm-crumb{max-width:100px}.wfm-editor-path{flex-basis:90px}.wfm-row-actions .wfm-icon-btn{width:32px;height:32px}.wfm-row-main{height:40px;padding:0 8px;gap:8px}.wfm-row-icon{width:24px;height:24px}.wfm-row-name{font-size:12.5px}.wfm-row-actions{width:auto}.wfm-toasts{top:6px}}',
       '@media (max-height:480px) and (max-width:820px){.wfm-heading{display:none}.wfm-header{padding:6px 8px}.wfm-head-side{flex:1 1 100%}.wfm-main{padding:6px;gap:6px}.wfm-browser{flex-basis:34%}}',
     ].join('\n')
@@ -260,6 +261,9 @@ window.__ModuleLoader__.load({
       editorLabel: '文件内容',
       browserLabel: '文件列表',
       noFile: '未选择文件',
+      preview: '预览',
+      collapsePreview: '收起预览',
+      expandPreview: '展开预览',
       unsupportedEntry: '此条目不是普通文件或文件夹',
       unsupportedShort: '不支持',
       folderLabel: '文件夹',
@@ -376,6 +380,9 @@ window.__ModuleLoader__.load({
       editorLabel: 'File content',
       browserLabel: 'File list',
       noFile: 'No file selected',
+      preview: 'Preview',
+      collapsePreview: 'Collapse preview',
+      expandPreview: 'Expand preview',
       unsupportedEntry: 'This entry is neither a regular file nor a folder',
       unsupportedShort: 'Unsupported',
       folderLabel: 'Folder',
@@ -1388,6 +1395,7 @@ window.__ModuleLoader__.load({
       const { call, t, useWorkspaces, useSessions, onClose } = props
       const workspaceState = useWorkspaces((state) => state)
       const sessionsState = typeof useSessions === 'function' ? useSessions((state) => state) : null
+      const isMobile = typeof props.useMediaQuery === 'function' ? props.useMediaQuery('(max-width: 820px)') : false
       const Portal = typeof props.useDocumentPortal === 'function' ? props.useDocumentPortal() : null
 
       const workspaces = workspaceState && Array.isArray(workspaceState.items) ? workspaceState.items : []
@@ -1440,6 +1448,7 @@ window.__ModuleLoader__.load({
       const [busyAction, setBusyAction] = useState(false)
       const [downloading, setDownloading] = useState(null)
       const [archiving, setArchiving] = useState(null)
+      const [previewCollapsed, setPreviewCollapsed] = useState(isMobile)
 
       const listSeq = useRef(0)
       const fileSeq = useRef(0)
@@ -1455,6 +1464,8 @@ window.__ModuleLoader__.load({
       const textareaRef = useRef(null)
       const highlightRef = useRef(null)
       const tRef = useRef(t)
+      const previewHadContentRef = useRef(false)
+      const previewInitializedRef = useRef(false)
       tRef.current = t
       activeFileRef.current = activeFile
       selectedKeyRef.current = selectedKey
@@ -1462,6 +1473,23 @@ window.__ModuleLoader__.load({
       loadedDirRef.current = loadedDir
 
       const dirty = activeFile !== null && !activeFile.archive && !activeFile.image && editorText !== activeFile.content
+
+      const previewHasContent = activeFile !== null || fileError !== null || fileLoading
+      useEffect(() => {
+        if (!isMobile) {
+          previewHadContentRef.current = previewHasContent
+          previewInitializedRef.current = true
+          setPreviewCollapsed(false)
+          return
+        }
+        if (previewHasContent) {
+          setPreviewCollapsed(false)
+        } else if (previewHadContentRef.current || !previewInitializedRef.current) {
+          setPreviewCollapsed(true)
+        }
+        previewHadContentRef.current = previewHasContent
+        previewInitializedRef.current = true
+      }, [isMobile, previewHasContent])
 
       const cancelDraftTimer = () => {
         if (draftTimerRef.current !== null) {
@@ -2308,6 +2336,13 @@ window.__ModuleLoader__.load({
           disabled: !dirty || saving,
           onClick: () => { void saveFile() },
         }, h(GlyphSave, { size: 14 }), saving ? t('saving') : t('save')) : null,
+        isMobile ? h('button', {
+          type: 'button',
+          className: 'wfm-icon-btn wfm-preview-collapse',
+          'aria-label': t('collapsePreview'),
+          title: t('collapsePreview'),
+          onClick: () => setPreviewCollapsed(true),
+        }, h(GlyphChevron, { size: 14 })) : null,
       )
 
       const toolbar = h('div', { className: 'wfm-toolbar' },
@@ -2429,7 +2464,7 @@ window.__ModuleLoader__.load({
         ),
         options.length === 0
           ? emptyOptions
-          : h('div', { className: 'wfm-main' },
+          : h('div', { className: 'wfm-main' + (isMobile && previewCollapsed ? ' wfm-main-collapsed' : '') },
             h('section', { className: 'wfm-browser', 'aria-label': t('browserLabel') },
               toolbar,
               h('div', {
@@ -2437,10 +2472,24 @@ window.__ModuleLoader__.load({
                 'aria-busy': loading ? 'true' : 'false',
               }, listBody),
             ),
-            h('section', { className: 'wfm-editor', 'aria-label': t('editorLabel') },
-              activeFile !== null || fileError !== null ? editorHead : null,
-              editorBody,
-            ),
+            isMobile && previewCollapsed
+              ? h('div', { className: 'wfm-preview-collapsed' },
+                h('span', {
+                  className: 'wfm-preview-collapsed-label',
+                  title: shownPath || t('preview'),
+                }, shownPath || t('preview')),
+                h('button', {
+                  type: 'button',
+                  className: 'wfm-btn',
+                  'aria-label': t('expandPreview'),
+                  title: t('expandPreview'),
+                  onClick: () => setPreviewCollapsed(false),
+                }, h(GlyphChevron, { size: 14, open: true }), t('expandPreview')),
+              )
+              : h('section', { className: 'wfm-editor', 'aria-label': t('editorLabel') },
+                activeFile !== null || fileError !== null || isMobile ? editorHead : null,
+                editorBody,
+              ),
           ),
         h('div', { className: 'wfm-toasts', 'aria-live': 'polite' },
           error ? h('div', { className: 'wfm-toast wfm-toast-error', role: 'alert' },
